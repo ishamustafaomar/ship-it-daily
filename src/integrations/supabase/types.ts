@@ -35,6 +35,7 @@ export type Database = {
           topic_tags: string[]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           category: string
@@ -99,6 +100,7 @@ export type Database = {
           token: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -122,6 +124,7 @@ export type Database = {
           post_hour_utc: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bot_user_id?: string | null
           enabled?: boolean
@@ -153,6 +156,7 @@ export type Database = {
           voice: string
           weight: number
         }
+        ComputedFields: never
         Insert: {
           bio?: string | null
           created_at?: string
@@ -186,6 +190,7 @@ export type Database = {
           following_id: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           follower_id: string
@@ -222,6 +227,7 @@ export type Database = {
           ship_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -261,6 +267,7 @@ export type Database = {
           ship_id: string | null
           type: string
         }
+        ComputedFields: never
         Insert: {
           actor_id: string
           created_at?: string
@@ -317,6 +324,7 @@ export type Database = {
           streak_count: number
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -353,6 +361,7 @@ export type Database = {
           ship_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           emoji: string
@@ -388,6 +397,7 @@ export type Database = {
           ship_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -425,6 +435,7 @@ export type Database = {
           ship_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -468,6 +479,7 @@ export type Database = {
           tool_tag: string | null
           topic_tags: string[]
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body: string
@@ -518,6 +530,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
