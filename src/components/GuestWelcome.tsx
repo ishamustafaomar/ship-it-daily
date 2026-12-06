@@ -23,9 +23,9 @@ export function GuestWelcome() {
             Turn your daily work into a public track record.
           </h2>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-            ShippedIn is a low-pressure daily feed for builders shipping with Lovable, Cursor,
-            Bolt, v0, and Replit. Tag the tool you used, keep a streak, and get found by people
-            solving the same problems. Browsing is free — join to post, reply, and react.
+            Browse real updates from builders using Lovable, Cursor, Bolt, v0, and Replit.
+            See which tools they used and how they solved problems, then add your own work.
+            The community is still small, so your first ship and feedback can help shape it.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <Link
@@ -33,7 +33,7 @@ export function GuestWelcome() {
               search={{ next: "/home" }}
               className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
             >
-              Start your streak
+              Post your first ship
             </Link>
             <Link
               to="/auth"

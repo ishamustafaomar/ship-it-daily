@@ -84,11 +84,11 @@ export function RightRail() {
       <section className="rounded-xl border border-border bg-card p-4">
         <div className="mb-3 flex items-center gap-2">
           <TrendingUp className="h-4 w-4 text-primary" />
-          <h3 className="text-sm font-semibold text-muted-foreground">Trending tools</h3>
+          <h3 className="text-sm font-semibold text-muted-foreground">Tools builders used</h3>
         </div>
         <div className="space-y-2">
           {(data?.trending ?? []).length === 0 ? (
-            <p className="text-xs text-muted-foreground">No trending tools yet this week.</p>
+            <p className="text-xs text-muted-foreground">No tools tagged this week.</p>
           ) : null}
           {(data?.trending ?? []).map((t: any) => (
             <Link

@@ -24,6 +24,11 @@ function WhatsNew() {
       <main className="py-10">
         <h1 className="text-3xl font-semibold">What's New</h1>
         <article className="mt-8 border-t border-border pt-6">
+          <time dateTime="2026-12-06" className="font-mono text-xs text-muted-foreground">December 6, 2026</time>
+          <h2 className="mt-2 text-xl font-semibold">A clearer first visit</h2>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">The feed no longer flashes “No ships yet” while posts are loading on smaller screens. The welcome card now sets honest expectations for our small community and points new builders toward their first ship.</p>
+        </article>
+        <article className="mt-8 border-t border-border pt-6">
           <time dateTime="2026-10-26" className="font-mono text-xs text-muted-foreground">October 26, 2026</time>
           <h2 className="mt-2 text-xl font-semibold">Pick up where you left off</h2>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">Unfinished posts and replies now save on your device. Your text, post type, link, topics, tool and uploaded image stay with you when you open a post, visit Explore or reload. Each thread keeps its own reply draft. Drafts clear after posting successfully or choosing Discard.</p>

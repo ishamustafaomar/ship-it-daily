@@ -6,6 +6,7 @@
 - [ ] Research competitors/trends and pick the next low-risk improvement
 
 ## Done
+- First-visit review: fixed the narrow-screen false empty feed, clarified the small-community welcome, and renamed tool trends to describe actual activity
 - Composer drafts: signed-in browser verified post/Back, Explore/Back, reload, field/counter restoration and discard; persistence tests pass; successful-post clearing covered by unit test, not a live submission
 - Public What's New page with draft-saving entry and footer link
 - SEO heading correction: descriptive main headings on the feed, ship detail, and builder profiles

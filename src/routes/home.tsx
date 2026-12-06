@@ -88,6 +88,9 @@ function HomePage() {
 
   const items = feed.data?.pages.flatMap((p) => p.items) ?? [];
   const needsFocus = feed.data?.pages[0]?.needsFocus ?? false;
+  // A disabled query is pending but not loading. While the session/profile is
+  // resolving, rendering the empty state would falsely flash "No ships yet".
+  const showFeedLoading = sessionLoading || feed.isLoading || (!!session && !me && meFetching);
 
   return (
     <AppShell right={<RightRail />}>
@@ -136,9 +139,16 @@ function HomePage() {
         </div>
       ) : null}
 
-      {feed.isLoading ? (
-        <div className="flex items-center justify-center p-10 text-muted-foreground">
+      {showFeedLoading ? (
+        <div role="status" aria-label="Loading ships" className="flex items-center justify-center p-10 text-muted-foreground">
           <Loader2 className="h-5 w-5 animate-spin" />
+        </div>
+      ) : feed.isError ? (
+        <div role="alert" className="p-10 text-center">
+          <p className="text-sm text-muted-foreground">The feed couldn't load. Please try again.</p>
+          <Button variant="secondary" size="sm" className="mt-3" onClick={() => feed.refetch()}>
+            Try again
+          </Button>
         </div>
       ) : needsFocus ? (
         <FocusPrompt />
