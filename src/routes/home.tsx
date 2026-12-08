@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { useInfiniteQuery, useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Loader2, X } from "lucide-react";
@@ -14,6 +14,8 @@ import { ExampleShips } from "@/components/ExampleShips";
 import { GuestWelcome } from "@/components/GuestWelcome";
 import { TagInput } from "@/components/TagInput";
 import { UserAvatar } from "@/components/UserAvatar";
+import { ShipPromptCard } from "@/components/ShipPromptCard";
+import { capFirstFeedByAuthor } from "@/lib/feed-diversity";
 import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import {
@@ -87,6 +89,14 @@ function HomePage() {
   });
 
   const items = feed.data?.pages.flatMap((p) => p.items) ?? [];
+  const [expandedFeedKey, setExpandedFeedKey] = useState<string | null>(null);
+  const feedKey = `${session ? "member" : "guest"}:${activeTab}:${activeTag}:${activeTool}`;
+  const shouldCapFirstView = activeTab === "for_you" && !activeTag && !activeTool;
+  const firstView = shouldCapFirstView && expandedFeedKey !== feedKey
+    ? capFirstFeedByAuthor(items)
+    : { visible: items, hiddenCount: 0 };
+  const visibleItems = firstView.visible;
+  const hiddenCount = firstView.hiddenCount;
   const needsFocus = feed.data?.pages[0]?.needsFocus ?? false;
   // A disabled query is pending but not loading. While the session/profile is
   // resolving, rendering the empty state would falsely flash "No ships yet".
@@ -163,10 +173,22 @@ function HomePage() {
         )
       ) : (
         <>
-          {items.map((s) => (
-            <ShipCard key={s.id} ship={s} myUserId={me?.id ?? null} />
+          {visibleItems.map((s, index) => (
+            <Fragment key={s.id}>
+              <ShipCard ship={s} myUserId={me?.id ?? null} />
+              {index === 0 ? <ShipPromptCard signedIn={!!me?.username} /> : null}
+            </Fragment>
           ))}
-          {feed.hasNextPage ? (
+          {hiddenCount > 0 ? (
+            <div className="border-b border-border/70 p-5 text-center">
+              <Button variant="secondary" size="sm" onClick={() => setExpandedFeedKey(feedKey)}>
+                Show {hiddenCount} more update{hiddenCount === 1 ? "" : "s"}
+              </Button>
+              <p className="mt-2 text-xs text-muted-foreground">
+                The first view shows up to 2 posts per builder.
+              </p>
+            </div>
+          ) : feed.hasNextPage ? (
             <div className="flex justify-center p-6">
               <button
                 onClick={() => feed.fetchNextPage()}

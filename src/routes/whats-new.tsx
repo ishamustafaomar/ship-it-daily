@@ -24,6 +24,11 @@ function WhatsNew() {
       <main className="py-10">
         <h1 className="text-3xl font-semibold">What's New</h1>
         <article className="mt-8 border-t border-border pt-6">
+          <time dateTime="2026-12-08" className="font-mono text-xs text-muted-foreground">December 8, 2026</time>
+          <h2 className="mt-2 text-xl font-semibold">A feed with more variety</h2>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">The first feed view now shows at most two posts per builder, with a button to reveal the rest. A new prompt card offers practical ideas for your next ship, so a small community still gives you something useful to do.</p>
+        </article>
+        <article className="mt-8 border-t border-border pt-6">
           <time dateTime="2026-12-06" className="font-mono text-xs text-muted-foreground">December 6, 2026</time>
           <h2 className="mt-2 text-xl font-semibold">A clearer first visit</h2>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">The feed no longer flashes “No ships yet” while posts are loading on smaller screens. The welcome card now sets honest expectations for our small community and points new builders toward their first ship.</p>
