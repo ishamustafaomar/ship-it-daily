@@ -1,7 +1,6 @@
 # Roadmap
 
 ## Open
-- [ ] Publish so the daily auto-post fix and streak badges go live (needs Omar to press Publish)
 - [ ] Real ship dates for the games and SiteScoper posts (waiting on Omar)
 - [ ] Research competitors/trends and pick the next low-risk improvement
 
