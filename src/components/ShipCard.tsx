@@ -1,4 +1,5 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { savePendingReaction } from "@/lib/pending-reaction";
 import { Heart, MessageCircle, Repeat2, Link as LinkIcon, MoreHorizontal, Trash2, SmilePlus } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -35,6 +36,7 @@ export function ShipCard({
   onReply?: (ship: FeedShip) => void;
 }) {
   const qc = useQueryClient();
+  const navigate = useNavigate();
   const like = useServerFn(toggleLike);
   const reship = useServerFn(toggleReship);
   const del = useServerFn(deleteShip);
@@ -346,13 +348,23 @@ export function ShipCard({
                   <Heart className="h-4 w-4" />
                   <span className="font-mono">{nf(ship.like_count)}</span>
                 </span>
-                <Link
-                  to="/auth"
-                  search={{ next: `/s/${ship.id}` }}
-                  className="ml-auto font-mono text-[11px] text-primary hover:underline"
-                >
-                  Sign in to react
-                </Link>
+                <span className="ml-auto inline-flex items-center gap-0.5">
+                  {REACTION_EMOJIS.map((e) => (
+                    <button
+                      key={e}
+                      type="button"
+                      aria-label={`Sign in to react ${e}`}
+                      title="Sign in to react"
+                      onClick={() => {
+                        savePendingReaction(ship.id, e);
+                        navigate({ to: "/auth", search: { next: `${window.location.pathname}${window.location.search}` } });
+                      }}
+                      className="rounded px-1 text-sm opacity-70 hover:opacity-100 hover:bg-muted"
+                    >
+                      {e}
+                    </button>
+                  ))}
+                </span>
               </div>
             )}
             </>
